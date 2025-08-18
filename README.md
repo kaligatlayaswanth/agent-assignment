@@ -3,35 +3,36 @@ for testing use configs in .env.examples
 
 ## 📂 Project Structure
 
-
+```text
 AGENTASSIGN
 ├── agent_setup
 │   ├── agent_setup
 │   │   ├── asgi.py
 │   │   ├── settings.py
-│   │   ├── urls.py          ------>    project urls
+│   │   ├── urls.py        ---> project urls
 │   │   └── wsgi.py
 │   └── core
 │       ├── migration
 │       ├── admin.py
 │       ├── apps.py
 │       ├── cron.py
-│       ├── models.py          ------>    database models
-│       ├── serializers.py          ------>    project urls
+│       ├── models.py      ---> database models
+│       ├── serializers.py ---> serialization logic
 │       ├── tests.py
-│       ├── urls.py          ------>    project urls
-│       ├── utils.py          ------>    external logics and functions
-│       └── views.py          ------>    endpoints logics
+│       ├── urls.py        ---> app urls
+│       ├── utils.py       ---> external logics and functions
+│       └── views.py       ---> endpoints logics
 ├── media
 │   └── uploads
 ├── .env
 ├── .env.example
 ├── .gitignore
-└── sqlite.db
-└── requirements.txt
-└── manage.py
-└── Dockerfile
+├── sqlite.db
+├── requirements.txt
+├── manage.py
+├── Dockerfile
 └── docker-compose.yml
+
 
 
 
