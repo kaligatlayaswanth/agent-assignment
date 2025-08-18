@@ -1,6 +1,23 @@
 # Agent Setup Project
 #orgianization creation 
 ![image alt](https://github.com/kaligatlayaswanth/agent-assignment/blob/52adf6d545edd4bc9ae9c2f6dccc811abcbb89c6/orgination%20creation.png)
+#user creation
+![image alt](https://github.com/kaligatlayaswanth/agent-assignment/blob/886c88a46180357c3100b765bea2b9d64df9ed91/user%20creation.png)
+
+#agent instance creation
+![image alt](https://github.com/kaligatlayaswanth/agent-assignment/blob/886c88a46180357c3100b765bea2b9d64df9ed91/agent%20instance.png)
+
+#uploading data source
+![image alt](https://github.com/kaligatlayaswanth/agent-assignment/blob/886c88a46180357c3100b765bea2b9d64df9ed91/data%20source%20upload.png)
+
+#linking agent instance and data source
+![image alt](https://github.com/kaligatlayaswanth/agent-assignment/blob/886c88a46180357c3100b765bea2b9d64df9ed91/linking%20agent%20with%20data.png)
+
+#article generation
+![image alt](https://github.com/kaligatlayaswanth/agent-assignment/blob/886c88a46180357c3100b765bea2b9d64df9ed91/creating%20articles%20endpoint.png)
+
+#db tables
+![image alt](https://github.com/kaligatlayaswanth/agent-assignment/blob/886c88a46180357c3100b765bea2b9d64df9ed91/db%20tables%20in%20psql.png)
 
 ## Overview
 This is a Django-based REST API application for setting up agents that analyze CSV data sources and generate daily articles using LangChain with OpenRouter for content generation. The project supports creating organizations, users, agent instances, data sources (via CSV uploads), linking data sources to agents with dynamic column mapping, and generating articles either manually or via scheduled cron jobs. It uses PostgreSQL as the database and includes endpoints for testing and previewing data sources, retrieving articles, and monitoring health/metrics.
