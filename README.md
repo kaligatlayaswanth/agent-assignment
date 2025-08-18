@@ -1,7 +1,9 @@
 # Agent Setup Project
 for testing use configs in .env.examples
 
-#folder structure for backend
+## 📂 Project Structure
+
+
 AGENTASSIGN
 ├── agent_setup
 │   ├── agent_setup
@@ -30,6 +32,7 @@ AGENTASSIGN
 └── manage.py
 └── Dockerfile
 └── docker-compose.yml
+
 
 
 #orgianization creation 
