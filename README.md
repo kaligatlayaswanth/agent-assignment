@@ -1,4 +1,6 @@
 # Agent Setup Project
+for testing use configs in .env.examples
+
 #orgianization creation 
 ![image alt](https://github.com/kaligatlayaswanth/agent-assignment/blob/52adf6d545edd4bc9ae9c2f6dccc811abcbb89c6/orgination%20creation.png)
 #user creation
