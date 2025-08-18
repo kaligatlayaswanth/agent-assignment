@@ -1,6 +1,37 @@
 # Agent Setup Project
 for testing use configs in .env.examples
 
+#folder structure for backend
+AGENTASSIGN
+├── agent_setup
+│   ├── agent_setup
+│   │   ├── asgi.py
+│   │   ├── settings.py
+│   │   ├── urls.py          ------>    project urls
+│   │   └── wsgi.py
+│   └── core
+│       ├── migration
+│       ├── admin.py
+│       ├── apps.py
+│       ├── cron.py
+│       ├── models.py          ------>    database models
+│       ├── serializers.py          ------>    project urls
+│       ├── tests.py
+│       ├── urls.py          ------>    project urls
+│       ├── utils.py          ------>    external logics and functions
+│       └── views.py          ------>    endpoints logics
+├── media
+│   └── uploads
+├── .env
+├── .env.example
+├── .gitignore
+└── sqlite.db
+└── requirements.txt
+└── manage.py
+└── Dockerfile
+└── docker-compose.yml
+
+
 #orgianization creation 
 ![image alt](https://github.com/kaligatlayaswanth/agent-assignment/blob/52adf6d545edd4bc9ae9c2f6dccc811abcbb89c6/orgination%20creation.png)
 #user creation
