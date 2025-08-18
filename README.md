@@ -3,7 +3,7 @@ for testing use configs in .env.examples
 
 ## 📂 Project Structure
 
-```markdown
+```text
 AGENTASSIGN
 ├── agent_setup
 │   ├── agent_setup
@@ -32,7 +32,7 @@ AGENTASSIGN
 ├── manage.py
 ├── Dockerfile
 └── docker-compose.yml
-```text
+```
 
 
 
