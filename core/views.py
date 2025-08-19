@@ -1,16 +1,30 @@
+from django.shortcuts import render, get_object_or_404
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from django.shortcuts import get_object_or_404
 from .models import Organization, User, AgentInstance, DataSource, Article
+# from .models import Agent  # Temporarily commented out until migrated
 from .serializers import (
-    OrganizationSerializer, UserSerializer, AgentInstanceSerializer,
+    OrganizationSerializer, UserSerializer, 
+    # AgentSerializer,  # Temporarily commented out until migrated
+    AgentInstanceSerializer,
     DataSourceSerializer, DataSourceLinkSerializer, ArticleSerializer, ArticleCreateSerializer
 )
 from .utils import generate_articles
 import pandas as pd
 from django.utils import timezone
 from datetime import datetime
+
+# Test the import
+print(f"=== VIEWS: generate_articles function imported: {generate_articles} ===")
+print(f"=== VIEWS: generate_articles function type: {type(generate_articles)} ===")
+
+# Temporarily comment out AgentListView until Agent model is migrated
+# class AgentListView(APIView):
+#     def get(self, request):
+#         agents = Agent.objects.filter(is_active=True)
+#         serializer = AgentSerializer(agents, many=True)
+#         return Response(serializer.data, status=status.HTTP_200_OK)
 
 class OrganizationCreateView(APIView):
     def post(self, request):
@@ -20,6 +34,31 @@ class OrganizationCreateView(APIView):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+class OrganizationListView(APIView):
+    def get(self, request):
+        organizations = Organization.objects.all()
+        serializer = OrganizationSerializer(organizations, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+class OrganizationDetailView(APIView):
+    def get(self, request, id):
+        organization = get_object_or_404(Organization, id=id)
+        serializer = OrganizationSerializer(organization)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def put(self, request, id):
+        organization = get_object_or_404(Organization, id=id)
+        serializer = OrganizationSerializer(organization, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def delete(self, request, id):
+        organization = get_object_or_404(Organization, id=id)
+        organization.delete()
+        return Response({"message": "Organization deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
+
 class UserRegisterView(APIView):
     def post(self, request):
         serializer = UserSerializer(data=request.data)
@@ -28,13 +67,70 @@ class UserRegisterView(APIView):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+class UserListView(APIView):
+    def get(self, request):
+        users = User.objects.all()
+        serializer = UserSerializer(users, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+class UserDetailView(APIView):
+    def get(self, request, id):
+        user = get_object_or_404(User, id=id)
+        serializer = UserSerializer(user)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def put(self, request, id):
+        user = get_object_or_404(User, id=id)
+        serializer = UserSerializer(user, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def delete(self, request, id):
+        user = get_object_or_404(User, id=id)
+        user.delete()
+        return Response({"message": "User deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
+
 class AgentInstanceCreateView(APIView):
     def post(self, request):
         serializer = AgentInstanceSerializer(data=request.data)
         if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
+            # Save first
+            instance = serializer.save()
+
+            # Add agent_id after saving
+            response_data = serializer.data
+            response_data['agent_id'] = instance.id
+
+            return Response(response_data, status=status.HTTP_201_CREATED)
+
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+class AgentInstanceListView(APIView):
+    def get(self, request):
+        agent_instances = AgentInstance.objects.all()
+        serializer = AgentInstanceSerializer(agent_instances, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+class AgentInstanceDetailView(APIView):
+    def get(self, request, id):
+        agent_instance = get_object_or_404(AgentInstance, id=id)
+        serializer = AgentInstanceSerializer(agent_instance)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def put(self, request, id):
+        agent_instance = get_object_or_404(AgentInstance, id=id)
+        serializer = AgentInstanceSerializer(agent_instance, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def delete(self, request, id):
+        agent_instance = get_object_or_404(AgentInstance, id=id)
+        agent_instance.delete()
+        return Response({"message": "Agent instance deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
 
 class DataSourceCreateView(APIView):
     def post(self, request):
@@ -43,6 +139,31 @@ class DataSourceCreateView(APIView):
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+class DataSourceListView(APIView):
+    def get(self, request):
+        data_sources = DataSource.objects.all()
+        serializer = DataSourceSerializer(data_sources, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+class DataSourceDetailView(APIView):
+    def get(self, request, id):
+        data_source = get_object_or_404(DataSource, id=id)
+        serializer = DataSourceSerializer(data_source)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def put(self, request, id):
+        data_source = get_object_or_404(DataSource, id=id)
+        serializer = DataSourceSerializer(data_source, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def delete(self, request, id):
+        data_source = get_object_or_404(DataSource, id=id)
+        data_source.delete()
+        return Response({"message": "Data source deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
 
 class DataSourceUploadView(APIView):
     def post(self, request):
@@ -157,7 +278,10 @@ class ArticleCreateView(APIView):
                     )
                     created_articles.append(article)
             else:
+                print(f"=== VIEW: About to call generate_articles for agent {instance_id} ===")
                 articles_created = generate_articles(agent_instance)
+                print(f"=== VIEW: generate_articles returned: {articles_created} ===")
+                
                 if articles_created == 0:
                     return Response({"error": "Failed to generate articles. Ensure DataSource and mapping_config are valid."},
                                     status=status.HTTP_400_BAD_REQUEST)

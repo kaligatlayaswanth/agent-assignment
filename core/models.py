@@ -2,6 +2,7 @@ from django.db import models
 import uuid
 
 class Organization(models.Model):
+    id = models.BigAutoField(primary_key=True)
     name = models.CharField(max_length=255, unique=True)  # Add unique=True
     is_demo = models.BooleanField(default=False)
     data_source_connected = models.BooleanField(default=False)
@@ -16,9 +17,27 @@ class User(models.Model):
     role = models.CharField(max_length=50)
     organization = models.ForeignKey(Organization, on_delete=models.CASCADE)
 
+# Temporarily commented out Agent model until migrations are set up
+# class Agent(models.Model):
+#     id = models.BigAutoField(primary_key=True)
+#     name = models.CharField(max_length=255)
+#     description = models.TextField()
+#     category = models.CharField(max_length=100)
+#     icon = models.CharField(max_length=10, default='🤖')
+#     capabilities = models.JSONField(default=list)
+#     is_active = models.BooleanField(default=True)
+#     created_at = models.DateTimeField(auto_now_add=True)
+#     updated_at = models.DateTimeField(auto_now=True)
+
+#     def __str__(self):
+#         return self.name
+
+#     class Meta:
+#         ordering = ['name']
+
 class AgentInstance(models.Model):
     id = models.BigAutoField(primary_key=True)
-    agent_id = models.IntegerField()
+    agent_id = models.IntegerField()  # Temporarily reverted to IntegerField
     organization = models.ForeignKey(Organization, on_delete=models.CASCADE)
     agent_instance_name = models.CharField(max_length=255)
     configuration = models.JSONField(default=dict)
